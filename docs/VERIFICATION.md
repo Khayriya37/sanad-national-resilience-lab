@@ -1,0 +1,4 @@
+# Verification
+20 automated tests passed for the final simulation, research and loopback integration; Node syntax check passed. Isolated browser verified scenario configuration, simulation step, real state map, assist approval/rejection, resource transfer and conservation, risk/status update, research charts and 95% intervals, sensitivity, Arabic report and RTL layout, selected-organisation configuration and synthetic relationship overlay. Export contents generated independently and stored under examples; downloading via OS/browser was not independently verified.
+
+The examples are actual computed synthetic runs, not real-world performance. The final research benchmark disables manual intervention and uses automatic fictional policy decisions; manual human approval remains available in command-centre exercises. No actual interaction with infrastructure. Results and assumptions are entirely conditional; no official endorsement.
