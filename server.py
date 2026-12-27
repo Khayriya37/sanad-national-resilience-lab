@@ -106,7 +106,20 @@ def make_server(port=8782,test=False):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--port",type=int,default=8782); p.add_argument("--no-open",action="store_true"); p.add_argument("--test-server",action="store_true")
-    args=p.parse_args(); server=make_server(args.port,args.test_server)
+    args=p.parse_args()
+    try: server=make_server(args.port,args.test_server)
+    except OSError:
+        if not args.test_server and not args.no_open:
+            from urllib.request import urlopen
+            try:
+                with urlopen(f"http://127.0.0.1:{args.port}/api/health",timeout=3) as response:
+                    h=json.load(response)
+                if h.get("app")==APP and not h.get("test"):
+                    webbrowser.open(f"http://127.0.0.1:{args.port}/")
+                    raise SystemExit(0)
+            except SystemExit: raise
+            except Exception: pass
+        raise SystemExit("SANAD local port unavailable")
     url=f"http://127.0.0.1:{server.server_port}/"
     print("SANAD synthetic laboratory:",url,flush=True)
     if not args.no_open: threading.Timer(.5,lambda:webbrowser.open(url)).start()
